@@ -21,5 +21,14 @@ const navBtn = document.getElementById("nav-btn");
 const navList = document.querySelector(".nav-list");
 
 navBtn.addEventListener("click", () => {
-  navList.classList.toggle("active");
+  const isOpen = navList.classList.toggle("active");
+  navBtn.setAttribute("aria-expanded", isOpen);
+});
+
+//close menu after choosing a section
+navList.addEventListener("click", (event) => {
+  if (event.target.closest(".nav-link")) {
+    navList.classList.remove("active");
+    navBtn.setAttribute("aria-expanded", "false");
+  }
 });
